@@ -1,0 +1,2 @@
+@media print{:root{--bg:#fff;--card:#fff;--ink:#000;--line:#999;--mute:#333}header.top,.noprint,.tabs,.crumbs,.btn{display:none!important}body{background:#fff;color:#000;font-size:12pt}main{max-width:none;padding:0}.panel{border:0;padding:0;margin:0}
+.sq{break-inside:avoid;margin:0 0 .6cm}.working{height:3cm;border:1px solid #888;margin-top:.2cm}.pagebreak{break-before:page}.sheethead{border-bottom:2px solid #000;margin-bottom:.5cm}.fieldline{display:inline-block;border-bottom:1px solid #000;min-width:6cm}.opts2 span{display:inline-block;min-width:30%}}

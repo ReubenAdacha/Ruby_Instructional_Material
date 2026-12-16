@@ -1,0 +1,113 @@
+
+/* =========================================
+   Ruby Instructional materials FOOTER
+   Automatically supports Light & Dark Mode
+========================================= */
+
+.site-footer {
+    background: var(--card);
+    color: var(--ink);
+    border-top: 2px solid var(--line);
+    margin-top: 60px;
+    padding: 40px 20px 20px;
+    transition: background .3s ease, color .3s ease;
+  }
+  
+  .footer-container {
+    max-width: 1100px;
+    margin: auto;
+  }
+  
+  /* Brand */
+  
+  .footer-brand h2 {
+    color: var(--ruby);
+    font-size: 1.4rem;
+    margin: 0 0 8px;
+  }
+  
+  .footer-brand p {
+    color: var(--mute);
+    max-width: 480px;
+    line-height: 1.7;
+    margin: 0;
+  }
+  
+  /* Navigation */
+  
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin: 25px 0;
+  }
+  
+  .footer-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color .2s ease;
+  }
+  
+  .footer-links a:hover {
+    color: var(--ruby);
+  }
+  
+  /* Copyright section */
+  
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .footer-bottom p {
+    color: var(--mute);
+    font-size: .85rem;
+    margin: 0;
+  }
+  
+  /* RubyCore branding */
+  
+  .powered a {
+    color: var(--ruby);
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: .3px;
+  }
+  
+  .powered a:hover {
+    color: var(--ruby-d);
+    text-decoration: underline;
+  }
+  
+  /* Mobile responsiveness */
+  
+  @media (max-width: 600px) {
+    .site-footer {
+      padding: 30px 16px 20px;
+    }
+  
+    .footer-links {
+      gap: 15px;
+    }
+  
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  
+  /* Reduced motion */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer,
+    .footer-links a {
+      transition: none;
+    }
+  }
+  

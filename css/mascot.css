@@ -1,0 +1,170 @@
+
+/* =================================
+   RUBY THE FOX - MASCOT COMPONENT
+================================= */
+
+.ruby-mascot {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 230px;
+    font-family: inherit;
+}
+
+.ruby-mascot-panel {
+    width: 220px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 8px 28px rgba(50, 20, 30, .15);
+    animation: rubyPanelIn .3s ease both;
+}
+
+.ruby-mascot-message {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.ruby-mascot-message strong {
+    display: block;
+    color: var(--ruby);
+    margin-bottom: 4px;
+}
+
+.ruby-mascot-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ruby-mascot-controls button,
+.ruby-mascot-minimise {
+    border: 0;
+    border-radius: 20px;
+    padding: 7px 11px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.ruby-mascot-controls button:hover,
+.ruby-mascot-minimise:hover {
+    background: var(--line);
+    transform: translateY(-2px);
+}
+
+.ruby-mascot-character {
+    position: relative;
+    width: 135px;
+    height: 145px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    animation: rubyFloat 3s ease-in-out infinite;
+}
+
+.ruby-mascot-character img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform .25s ease;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.12));
+}
+
+.ruby-mascot-character:hover img {
+    transform: scale(1.07) rotate(-3deg);
+}
+
+.ruby-mascot-character:active img {
+    transform: scale(.94);
+}
+
+.ruby-mascot-character:focus-visible,
+.ruby-mascot button:focus-visible {
+    outline: 3px solid var(--ruby);
+    outline-offset: 4px;
+}
+
+.ruby-mascot-minimise {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    padding: 4px 9px;
+    font-size: 15px;
+}
+
+.ruby-mascot.is-minimised .ruby-mascot-panel {
+    display: none;
+}
+
+.ruby-mascot.is-minimised .ruby-mascot-character {
+    width: 90px;
+    height: 95px;
+}
+
+.ruby-mascot.is-hidden {
+    display: none;
+}
+
+@keyframes rubyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes rubyPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ruby-mascot {
+        right: 10px;
+        bottom: 10px;
+        max-width: 190px;
+    }
+
+    .ruby-mascot-panel {
+        width: 185px;
+    }
+
+    .ruby-mascot-character {
+        width: 105px;
+        height: 115px;
+    }
+
+    .ruby-mascot.is-minimised .ruby-mascot-character {
+        width: 75px;
+        height: 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ruby-mascot-character,
+    .ruby-mascot-panel {
+        animation: none !important;
+    }
+
+    .ruby-mascot-character img,
+    .ruby-mascot-controls button {
+        transition: none !important;
+    }
+}

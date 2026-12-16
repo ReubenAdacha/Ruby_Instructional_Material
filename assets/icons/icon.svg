@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Ruby the Fox</title>
+  <desc id="desc">A friendly ruby-red fox face with cream cheeks, bright eyes and a small ruby scarf. Transparent background.</desc>
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff718d"/>
+      <stop offset=".48" stop-color="#d92350"/>
+      <stop offset="1" stop-color="#94102f"/>
+    </linearGradient>
+    <linearGradient id="innerEar" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffd0d5"/>
+      <stop offset="1" stop-color="#f18a9e"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#f1dfc8"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff7897"/>
+      <stop offset="1" stop-color="#b3123f"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Ears and head -->
+  <g filter="url(#shadow)">
+    <path d="M116 206 91 53q-3-20 15-9l126 105 28 61-93 47z" fill="url(#fur)" stroke="#8e102e" stroke-width="9" stroke-linejoin="round"/>
+    <path d="m396 206 25-153q3-20-15-9L280 149l-28 61 93 47z" fill="url(#fur)" stroke="#8e102e" stroke-width="9" stroke-linejoin="round"/>
+    <path d="m132 174-15-91 79 69-27 52z" fill="url(#innerEar)"/>
+    <path d="m380 174 15-91-79 69 27 52z" fill="url(#innerEar)"/>
+    <path d="M256 119c-111 0-181 83-181 190 0 103 79 158 181 158s181-55 181-158c0-107-70-190-181-190z" fill="url(#fur)" stroke="#8e102e" stroke-width="9"/>
+    <!-- forehead shine -->
+    <path d="M157 164c27-22 58-32 91-33" fill="none" stroke="#ffb0bd" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    <!-- cream face -->
+    <path d="M256 235c-43-48-111-42-135 14-26 60 9 133 74 144 25 4 45-8 61-30 16 22 36 34 61 30 65-11 100-84 74-144-24-56-92-62-135-14z" fill="url(#cream)"/>
+    <path d="M256 235c-15 26-23 63-23 104 0 20 8 39 23 54 15-15 23-34 23-54 0-41-8-78-23-104z" fill="#f8ead8"/>
+    <!-- eyes -->
+    <ellipse cx="184" cy="259" rx="17" ry="23" fill="#38212a"/>
+    <ellipse cx="328" cy="259" rx="17" ry="23" fill="#38212a"/>
+    <circle cx="190" cy="251" r="6" fill="#fff"/>
+    <circle cx="334" cy="251" r="6" fill="#fff"/>
+    <!-- brows -->
+    <path d="M161 225q23-15 46-2M305 223q23-13 46 2" fill="none" stroke="#8e102e" stroke-width="8" stroke-linecap="round"/>
+    <!-- muzzle and nose -->
+    <ellipse cx="256" cy="321" rx="39" ry="27" fill="#fffdf8"/>
+    <path d="M241 306q15-13 30 0-2 17-15 18-13-1-15-18z" fill="#512333"/>
+    <path d="M256 324v12q-13 14-25 1" fill="none" stroke="#74404b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M256 336q13 14 25 1" fill="none" stroke="#74404b" stroke-width="6" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <ellipse cx="144" cy="303" rx="17" ry="9" fill="#f5a0a8" opacity=".55"/>
+    <ellipse cx="368" cy="303" rx="17" ry="9" fill="#f5a0a8" opacity=".55"/>
+    <!-- scarf -->
+    <path d="M143 390q113 52 226 0l-13 48q-100 44-200 0z" fill="url(#scarf)" stroke="#8e102e" stroke-width="7" stroke-linejoin="round"/>
+    <path d="m324 422 39 9-18 58-45-28z" fill="#c91f4c" stroke="#8e102e" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M180 408q76 26 152 0" fill="none" stroke="#ffb2c1" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+  </g>
+</svg>

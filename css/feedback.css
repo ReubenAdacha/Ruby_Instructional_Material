@@ -1,0 +1,671 @@
+
+/* ============================================
+   RUBY FEEDBACK PAGE
+   Animated Ruby Theme — Light & Dark Mode
+============================================ */
+
+/* PAGE BACKGROUND */
+
+.feedback-page {
+    min-height: 100vh;
+    color: var(--ink);
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(179, 18, 63, .07),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(245, 179, 36, .09),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            var(--bg),
+            var(--card),
+            var(--bg)
+        );
+
+    background-size: 200% 200%;
+    animation: feedbackBackgroundMove 28s ease-in-out infinite alternate;
+}
+
+@keyframes feedbackBackgroundMove {
+    0% {
+        background-position: 0% 0%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 100%;
+    }
+}
+
+/* DARK MODE BACKGROUND */
+
+[data-theme="dark"] .feedback-page {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(255, 107, 143, .09),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(245, 179, 36, .05),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #1c1216,
+            #26171e,
+            #1c1216
+        );
+
+    background-size: 200% 200%;
+}
+
+/* ============================================
+   HERO SECTION
+============================================ */
+
+.feedback-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 70px 25px;
+
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 24px;
+
+    background: linear-gradient(
+        125deg,
+        var(--ruby-d),
+        var(--ruby),
+        #d83d68,
+        var(--ruby-d)
+    );
+
+    background-size: 300% 300%;
+    animation: feedbackHeroGradient 18s ease-in-out infinite alternate;
+
+    color: #fff;
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(138, 12, 48, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+
+@keyframes feedbackHeroGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Decorative hero glow */
+
+.feedback-hero::before,
+.feedback-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.feedback-hero::before {
+    width: 280px;
+    height: 280px;
+    top: -140px;
+    left: -80px;
+
+    background: rgba(255, 255, 255, .09);
+    filter: blur(2px);
+}
+
+.feedback-hero::after {
+    width: 350px;
+    height: 350px;
+    right: -150px;
+    bottom: -200px;
+
+    background: rgba(255, 255, 255, .08);
+    filter: blur(5px);
+}
+
+.feedback-hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 750px;
+    margin: auto;
+}
+
+.feedback-tag {
+    display: inline-block;
+
+    padding: 8px 17px;
+    margin-bottom: 15px;
+
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+
+    font-size: .85rem;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+}
+
+.feedback-hero h1 {
+    margin: 10px 0;
+
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+}
+
+.feedback-hero p {
+    color: rgba(255, 255, 255, .92);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.feedback-hero-icon {
+    margin-bottom: 12px;
+    font-size: 3.5rem;
+}
+
+/* ============================================
+   MAIN HERO BUTTON
+============================================ */
+
+.feedback-main-btn {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 14px 27px;
+
+    border: 2px solid var(--sun);
+    border-radius: 30px;
+
+    background: var(--sun);
+    color: #2b1a20;
+
+    font-weight: 900;
+    text-decoration: none;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.feedback-main-btn:hover {
+    background: #fff;
+    border-color: #fff;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .16);
+}
+
+.feedback-main-btn:active {
+    transform: scale(.97);
+}
+
+/* ============================================
+   INTRODUCTION
+============================================ */
+
+.feedback-intro {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    padding: 0 15px;
+
+    text-align: center;
+}
+
+.feedback-intro h2 {
+    margin-bottom: 10px;
+
+    color: var(--ruby-d);
+    font-size: 1.8rem;
+}
+
+.feedback-intro p {
+    color: var(--mute);
+    line-height: 1.8;
+}
+
+/* ============================================
+   FEEDBACK CARDS
+============================================ */
+
+.feedback-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    padding: 0 15px;
+}
+
+.feedback-card {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 32px 23px;
+
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 18px rgba(70, 20, 35, .04);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Soft card highlight */
+
+.feedback-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        var(--ruby),
+        var(--sun),
+        var(--ruby)
+    );
+
+    opacity: .85;
+}
+
+.feedback-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--ruby);
+
+    box-shadow: 0 15px 32px rgba(179, 18, 63, .12);
+}
+
+.feedback-card h3 {
+    margin: 17px 0 8px;
+
+    color: var(--ruby-d);
+    font-size: 1.3rem;
+}
+
+.feedback-card p {
+    flex-grow: 1;
+
+    color: var(--mute);
+    line-height: 1.75;
+}
+
+/* ============================================
+   FEEDBACK CARD ICONS
+============================================ */
+
+.feedback-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 78px;
+    height: 78px;
+
+    border-radius: 50%;
+
+    background: rgba(179, 18, 63, .10);
+    color: var(--ruby);
+
+    font-size: 2.1rem;
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+.feedback-card:hover .feedback-card-icon {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+/* Individual icon colours */
+
+.review-icon {
+    background: rgba(245, 179, 36, .18);
+    color: #b77900;
+}
+
+.complaint-icon {
+    background: rgba(192, 38, 45, .12);
+    color: var(--bad);
+}
+
+.testimonial-icon {
+    background: rgba(27, 127, 75, .12);
+    color: var(--ok);
+}
+
+/* ============================================
+   FEEDBACK CARD BUTTONS
+============================================ */
+
+.feedback-card-btn {
+    display: inline-block;
+
+    width: 100%;
+    max-width: 220px;
+
+    margin-top: 22px;
+    padding: 13px 18px;
+
+    border: 2px solid var(--ruby);
+    border-radius: 30px;
+
+    background: var(--ruby);
+    color: #fff;
+
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+}
+
+.feedback-card-btn:hover {
+    background: var(--ruby-d);
+    border-color: var(--ruby-d);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(179, 18, 63, .18);
+}
+
+.feedback-card-btn:active {
+    transform: scale(.97);
+}
+
+/* ============================================
+   TESTIMONIAL BANNER
+============================================ */
+
+.testimonial-banner {
+    position: relative;
+    overflow: hidden;
+
+    max-width: 1100px;
+
+    margin: 0 auto 45px;
+    padding: 40px 25px;
+
+    border: 2px solid var(--line);
+    border-radius: 22px;
+
+    background: var(--card);
+
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(70, 20, 35, .04);
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.testimonial-banner:hover {
+    border-color: var(--ruby);
+
+    box-shadow: 0 12px 30px rgba(179, 18, 63, .08);
+}
+
+.testimonial-banner h2 {
+    margin-bottom: 10px;
+    color: var(--ruby-d);
+}
+
+.testimonial-banner p {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--mute);
+    line-height: 1.8;
+}
+
+/* ============================================
+   TESTIMONIAL BUTTON
+============================================ */
+
+.testimonial-btn {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 13px 25px;
+
+    border: 2px solid var(--ok);
+    border-radius: 30px;
+
+    background: var(--ok);
+    color: #fff;
+
+    font-weight: 800;
+    text-decoration: none;
+
+    transition:
+        transform .25s ease,
+        filter .25s ease,
+        box-shadow .25s ease;
+}
+
+.testimonial-btn:hover {
+    filter: brightness(.9);
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 18px rgba(27, 127, 75, .18);
+}
+
+.testimonial-btn:active {
+    transform: scale(.97);
+}
+
+/* ============================================
+   THANK YOU MESSAGE
+============================================ */
+
+.feedback-thanks {
+    max-width: 750px;
+
+    margin: 0 auto 50px;
+    padding: 25px 20px;
+
+    text-align: center;
+}
+
+.feedback-thanks h3 {
+    margin-bottom: 8px;
+    color: var(--ruby);
+}
+
+.feedback-thanks p {
+    color: var(--mute);
+    line-height: 1.8;
+}
+
+/* ============================================
+   ACTIVE NAVIGATION
+============================================ */
+
+.top nav a.active {
+    color: var(--sun);
+
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+.feedback-page a:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 4px;
+}
+
+/* ============================================
+   TABLET RESPONSIVENESS
+============================================ */
+
+@media (max-width: 850px) {
+    .feedback-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feedback-hero {
+        margin: 20px 15px 35px;
+    }
+
+    .testimonial-banner {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+}
+
+/* ============================================
+   MOBILE RESPONSIVENESS
+============================================ */
+
+@media (max-width: 600px) {
+    .feedback-options {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .feedback-hero {
+        padding: 48px 20px;
+        border-radius: 18px;
+    }
+
+    .feedback-hero h1 {
+        font-size: 2rem;
+    }
+
+    .feedback-hero p {
+        font-size: .98rem;
+    }
+
+    .feedback-card {
+        padding: 28px 20px;
+    }
+
+    .testimonial-banner {
+        margin-left: 15px;
+        margin-right: 15px;
+
+        padding: 30px 18px;
+    }
+
+    .feedback-intro {
+        margin-bottom: 28px;
+    }
+
+    .feedback-card-icon {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE SCREENS
+============================================ */
+
+@media (max-width: 380px) {
+    .feedback-hero {
+        padding: 40px 16px;
+    }
+
+    .feedback-hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .feedback-card {
+        padding: 24px 16px;
+    }
+
+    .feedback-main-btn,
+    .feedback-card-btn,
+    .testimonial-btn {
+        font-size: .9rem;
+    }
+}
+
+/* ============================================
+   REDUCED MOTION ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .feedback-page,
+    .feedback-hero {
+        animation: none;
+    }
+
+    .feedback-card,
+    .feedback-main-btn,
+    .feedback-card-btn,
+    .testimonial-btn,
+    .testimonial-banner,
+    .feedback-card-icon {
+        transition: none;
+    }
+
+    .feedback-card,
+    .feedback-main-btn,
+    .feedback-card-btn,
+    .testimonial-btn,
+    .testimonial-banner {
+        transform: none;
+    }
+
+    .feedback-card:hover,
+    .feedback-main-btn:hover,
+    .feedback-card-btn:hover,
+    .testimonial-btn:hover {
+        transform: none;
+    }
+}

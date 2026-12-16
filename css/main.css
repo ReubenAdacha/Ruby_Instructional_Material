@@ -1,0 +1,1494 @@
+
+/* =====================================================
+   RUBY MATHS LEARNING CENTRE
+   COMPLETE MAIN STYLESHEET
+   Animated Light & Dark Gradient Theme
+===================================================== */
+
+
+/* =====================================================
+   1. LIGHT MODE COLOUR SYSTEM
+===================================================== */
+
+:root {
+  --fill: #b3123f;
+  --okfill: #1b7f4b;
+  --badfill: #c0262d;
+
+  --ruby: #b3123f;
+  --ruby-d: #8a0c30;
+
+  --bg: #fff8ee;
+  --card: #ffffff;
+
+  --ink: #2b1a20;
+  --mute: #6d5a60;
+  --line: #ecd9cc;
+
+  --ok: #1b7f4b;
+  --bad: #c0262d;
+  --sun: #f5b324;
+  --sky: #1d6fa5;
+
+  --r: 16px;
+
+  /* ANIMATED PAGE GRADIENT */
+
+  --page-gradient:
+      linear-gradient(
+          125deg,
+          #fff8ee,
+          #fff0f3,
+          #fff7e9,
+          #ffeef0,
+          #fff8ee
+      );
+
+  /* CARD GRADIENT */
+
+  --card-gradient:
+      linear-gradient(
+          145deg,
+          #ffffff,
+          #fffaf6
+      );
+
+  /* HEADER GRADIENT */
+
+  --header-gradient:
+      linear-gradient(
+          110deg,
+          #8a0c30,
+          #b3123f,
+          #d43d67
+      );
+
+  /* BUTTON GRADIENT */
+
+  --ruby-gradient:
+      linear-gradient(
+          120deg,
+          #8a0c30,
+          #b3123f,
+          #d43d67
+      );
+
+  --shadow:
+      0 8px 25px rgba(139, 23, 58, .08);
+}
+
+
+/* =====================================================
+ 2. DARK MODE COLOUR SYSTEM
+===================================================== */
+
+[data-theme="dark"] {
+  --bg: #1c1219;
+  --card: #2a1b25;
+
+  --ink: #f8ecea;
+  --mute: #c3aeb8;
+  --line: #47303a;
+
+  --ruby: #ff6b8f;
+  --ruby-d: #ff8fab;
+
+  --ok: #5ad193;
+  --bad: #ff8a8f;
+
+  --page-gradient:
+      linear-gradient(
+          125deg,
+          #1c1219,
+          #281725,
+          #211525,
+          #30202c,
+          #1c1219
+      );
+
+  --card-gradient:
+      linear-gradient(
+          145deg,
+          #34212d,
+          #281a25
+      );
+
+  --header-gradient:
+      linear-gradient(
+          110deg,
+          #4b102b,
+          #791a3c,
+          #a52b54
+      );
+
+  --ruby-gradient:
+      linear-gradient(
+          120deg,
+          #b92d59,
+          #e34c75,
+          #ff8fab
+      );
+
+  --shadow:
+      0 8px 28px rgba(0, 0, 0, .25);
+}
+
+
+/* =====================================================
+ 3. GLOBAL RESET AND ANIMATED BACKGROUND
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  font-family:
+      Nunito,
+      Poppins,
+      "Segoe UI",
+      system-ui,
+      sans-serif;
+
+  background: var(--page-gradient);
+  background-size: 300% 300%;
+  background-attachment: fixed;
+
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 1.05rem;
+
+  animation: rubyGradientMove 32s ease-in-out infinite alternate;
+
+  transition: color .4s ease;
+}
+
+
+/* Gentle gradient movement */
+
+@keyframes rubyGradientMove {
+  0% {
+      background-position: 0% 50%;
+  }
+
+  50% {
+      background-position: 100% 50%;
+  }
+
+  100% {
+      background-position: 0% 50%;
+  }
+}
+
+
+/* =====================================================
+ 4. LINKS AND ACCESSIBILITY
+===================================================== */
+
+a {
+  color: var(--ruby-d);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+
+  background: var(--ink);
+  color: var(--bg);
+
+  padding: .6rem 1rem;
+  z-index: 1000;
+}
+
+.skip:focus {
+  left: 0;
+}
+
+
+/* =====================================================
+ 5. HEADER AND NAVIGATION
+===================================================== */
+
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: .7rem 1.2rem;
+
+  background: var(--header-gradient);
+  color: #fff;
+
+  box-shadow: 0 4px 18px rgba(80, 10, 35, .12);
+}
+
+header.top a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+header.top nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.3rem;
+}
+
+
+/* =====================================================
+ 6. MAIN CONTENT
+===================================================== */
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.crumbs {
+  font-size: .9rem;
+  color: var(--mute);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: .4rem 0;
+  color: var(--ruby-d);
+}
+
+.hero {
+  padding: 1.2rem 0;
+}
+
+.hero p {
+  max-width: 60ch;
+  color: var(--mute);
+}
+
+
+/* =====================================================
+ 7. GRIDS AND LEARNING CARDS
+===================================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .8rem;
+}
+
+.tile {
+  background: var(--card-gradient);
+
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+
+  padding: 1rem .5rem;
+
+  text-align: center;
+
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+
+  color: var(--ink);
+
+  cursor: pointer;
+  min-height: 64px;
+
+  text-decoration: none;
+  display: block;
+
+  box-shadow: var(--shadow);
+
+  transition:
+      transform .3s ease,
+      box-shadow .3s ease,
+      border-color .3s ease,
+      background .3s ease;
+}
+
+.tile small {
+  display: block;
+  font-weight: 600;
+  color: var(--mute);
+  font-size: .8rem;
+}
+
+.tile:hover,
+.tile.on {
+  border-color: var(--ruby);
+  background: var(--ruby-gradient);
+  color: #fff;
+
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(179, 18, 63, .15);
+}
+
+.tile:hover small,
+.tile.on small {
+  color: #fff;
+}
+
+.tile.big {
+  padding: 1.4rem 1rem;
+  font-size: 1.5rem;
+  text-align: left;
+}
+
+
+/* =====================================================
+ 8. PANELS AND CONTENT BOXES
+===================================================== */
+
+.panel {
+  background: var(--card-gradient);
+
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+
+  padding: 1rem;
+  margin: 1rem 0;
+
+  box-shadow: var(--shadow);
+
+  transition:
+      border-color .3s ease,
+      box-shadow .3s ease;
+}
+
+
+/* =====================================================
+ 9. TABS
+===================================================== */
+
+.tabs {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 0;
+}
+
+.tabs button {
+  font: inherit;
+  font-weight: 700;
+
+  padding: .6rem 1rem;
+
+  border: 2px solid var(--line);
+  border-bottom: 0;
+
+  border-radius: 12px 12px 0 0;
+
+  background: var(--card);
+  color: var(--ink);
+
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.tabs button[aria-selected=true] {
+  background: var(--ruby-gradient);
+  color: #fff;
+  border-color: var(--ruby);
+}
+
+
+/* =====================================================
+ 10. BUTTONS
+===================================================== */
+
+.btn {
+  font: inherit;
+  font-weight: 800;
+
+  padding: .65rem 1.1rem;
+
+  border-radius: 999px;
+  border: 2px solid var(--fill);
+
+  background: var(--ruby-gradient);
+  color: #fff;
+
+  cursor: pointer;
+  min-height: 44px;
+
+  margin: .2rem .2rem .2rem 0;
+
+  transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      filter .25s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(179, 18, 63, .2);
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.btn.alt {
+  background: transparent;
+  color: var(--ruby-d);
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+ 11. MULTIPLICATION LINES
+===================================================== */
+
+.lines {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: .4rem;
+}
+
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: .4rem .8rem;
+
+  border-radius: 12px;
+  border: 2px solid var(--line);
+
+  font-size: 1.5rem;
+  font-weight: 800;
+
+  background: var(--card);
+}
+
+.lines li.now {
+  background: var(--sun);
+  color: #2b1a20;
+  border-color: #2b1a20;
+  transform: scale(1.03);
+}
+
+.lines button {
+  font-size: .85rem;
+  padding: .3rem .6rem;
+
+  border-radius: 8px;
+  border: 1px solid var(--line);
+
+  background: var(--card);
+  color: var(--ink);
+
+  cursor: pointer;
+  min-height: 36px;
+}
+
+
+/* =====================================================
+ 12. ANSWER ROWS AND INPUTS
+===================================================== */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: .4rem 0;
+
+  font-size: 1.4rem;
+  font-weight: 800;
+
+  flex-wrap: wrap;
+}
+
+input.ans {
+  width: 5.5rem;
+
+  font: inherit;
+  font-size: 1.3rem;
+
+  padding: .3rem;
+  text-align: center;
+
+  border: 2px solid var(--line);
+  border-radius: 10px;
+
+  background: var(--card);
+  color: var(--ink);
+}
+
+.row.ok input {
+  border-color: var(--ok);
+}
+
+.row.bad input {
+  border-color: var(--bad);
+}
+
+.mark {
+  font-size: 1rem;
+}
+
+.ok .mark {
+  color: var(--ok);
+}
+
+.bad .mark {
+  color: var(--bad);
+}
+
+.score {
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: .6rem 0;
+}
+
+.msg {
+  min-height: 1.5rem;
+  font-weight: 700;
+}
+
+
+/* =====================================================
+ 13. DRAG AND DROP ACTIVITIES
+===================================================== */
+
+.slot {
+  min-width: 5rem;
+  min-height: 3rem;
+
+  border: 3px dashed var(--mute);
+  border-radius: 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  padding: 0 .5rem;
+}
+
+.slot.done {
+  border: 3px solid var(--ok);
+  color: var(--ok);
+}
+
+.slot.over {
+  background: var(--sun);
+}
+
+.chips {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+
+  margin: .8rem 0;
+  min-height: 56px;
+}
+
+.chip {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.4rem;
+
+  min-width: 64px;
+  min-height: 52px;
+
+  border-radius: 12px;
+  border: 2px solid var(--sky);
+
+  background: var(--card);
+  color: var(--ink);
+
+  cursor: grab;
+  touch-action: manipulation;
+}
+
+.chip.sel {
+  background: var(--sky);
+  color: #fff;
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .6rem;
+  max-width: 420px;
+}
+
+.opts .tile {
+  font-size: 1.5rem;
+}
+
+
+/* =====================================================
+ 14. QUESTIONS AND EXERCISES
+===================================================== */
+
+.big-q {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: .5rem 0;
+}
+
+
+/* =====================================================
+ 15. NUMBER GRID
+===================================================== */
+
+.nums {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  max-width: 560px;
+}
+
+.nums button {
+  font: inherit;
+  font-weight: 800;
+
+  padding: .35rem 0;
+  min-height: 42px;
+
+  border-radius: 8px;
+  border: 2px solid var(--line);
+
+  background: var(--card);
+  color: var(--ink);
+
+  cursor: pointer;
+}
+
+.nums .p {
+  background: var(--fill);
+  color: #fff;
+  border-color: var(--ruby);
+}
+
+.nums .one {
+  border: 2px dashed var(--sun);
+  background: var(--sun);
+  color: #2b1a20;
+}
+
+.nums .out {
+  color: var(--mute);
+  text-decoration: line-through;
+  opacity: .55;
+}
+
+.nums .cur {
+  background: var(--sun);
+  color: #2b1a20;
+  border-color: #2b1a20;
+}
+
+.nums .sel {
+  outline: 3px solid var(--sky);
+}
+
+
+/* =====================================================
+ 16. LEGENDS AND PICKING ACTIVITIES
+===================================================== */
+
+.legend span {
+  display: inline-block;
+  margin: .2rem .8rem .2rem 0;
+}
+
+.legend i {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+
+  border-radius: 4px;
+  vertical-align: middle;
+
+  margin-right: .3rem;
+  border: 2px solid var(--line);
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .6rem 0;
+}
+
+.pick .chip.sel {
+  background: var(--sky);
+}
+
+.pick .chip.ok {
+  background: var(--okfill);
+  color: #fff;
+  border-color: var(--okfill);
+}
+
+.pick .chip.bad {
+  background: var(--badfill);
+  color: #fff;
+  border-color: var(--badfill);
+}
+
+
+/* =====================================================
+ 17. PLACE VALUE TABLE
+===================================================== */
+
+.pv {
+  overflow-x: auto;
+}
+
+.pv table {
+  border-collapse: collapse;
+  margin: .5rem 0;
+
+  min-width: 520px;
+  width: 100%;
+
+  text-align: center;
+}
+
+.pv th,
+.pv td {
+  border: 2px solid var(--line);
+  padding: .4rem .2rem;
+}
+
+.pv th {
+  background: var(--fill);
+  color: #fff;
+}
+
+.pv td.sm {
+  font-size: .75rem;
+  color: var(--mute);
+}
+
+.pv td button {
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 800;
+
+  border: 0;
+  background: none;
+  color: var(--ink);
+
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.pv td button.sel {
+  background: var(--sun);
+  color: #2b1a20;
+  border-radius: 8px;
+}
+
+.pv .up,
+.pv .dn {
+  font-size: 1rem !important;
+  min-height: 36px !important;
+}
+
+
+/* =====================================================
+ 18. ORDERING AND NUMBER TREES
+===================================================== */
+
+.ord {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+
+  min-height: 56px;
+
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+
+  padding: .4rem;
+  margin: .5rem 0;
+}
+
+.tn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tk {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+
+  margin-top: .3rem;
+
+  border-top: 2px solid var(--mute);
+  padding-top: .3rem;
+}
+
+.tn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.2rem;
+
+  border: 2px solid var(--ink);
+  padding: 0 .3rem;
+}
+
+.tn .pn {
+  background: var(--fill);
+  color: #fff;
+  border-color: var(--ruby);
+}
+
+.tn .cn {
+  background: var(--card);
+}
+
+.treebox {
+  overflow-x: auto;
+  padding: .5rem 0;
+}
+
+.treebox > .tn {
+  min-width: max-content;
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+ 19. TEXT AND OTHER LEARNING ELEMENTS
+===================================================== */
+
+mark {
+  background: var(--sun);
+  color: #2b1a20;
+
+  padding: 0 .25rem;
+  border-radius: 4px;
+
+  font-weight: 800;
+}
+
+.lst {
+  font-size: 1.2rem;
+  word-break: break-word;
+}
+
+.tg {
+  position: relative;
+  display: inline-block;
+
+  letter-spacing: .18em;
+  font-weight: 800;
+
+  margin-right: .6em;
+  font-size: 1.3rem;
+}
+
+.tg.five::after {
+  content: '';
+
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+
+  border-top: 3px solid var(--ruby);
+  transform: rotate(-18deg);
+}
+
+.steps {
+  font-size: .95rem;
+  color: var(--mute);
+  font-weight: 600;
+  flex-basis: 100%;
+}
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .6rem;
+}
+
+.shapes div {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+
+  padding: .5rem;
+  text-align: center;
+  font-size: .95rem;
+}
+
+.mini svg {
+  max-width: 150px;
+}
+
+
+/* =====================================================
+ 20. CLASSROOM DISPLAY
+===================================================== */
+
+.classroom {
+  font-size: 130%;
+}
+
+.classroom header.top,
+.classroom .crumbs {
+  display: none;
+}
+
+.classroom main {
+  max-width: 1500px;
+}
+
+.classroom .btn,
+.classroom .tile {
+  min-height: 60px;
+  font-size: 1.2rem;
+}
+
+.classroom .big-q {
+  font-size: 3rem;
+}
+
+.classroom .lines li {
+  font-size: 2.2rem;
+}
+
+.classroom input.ans {
+  font-size: 1.8rem;
+}
+
+
+/* =====================================================
+ 21. WORKSHEETS AND FULLSCREEN
+===================================================== */
+
+.stage {
+  position: relative;
+}
+
+.stage iframe {
+  width: 100%;
+  height: 70vh;
+
+  border: 2px solid var(--line);
+  border-radius: 12px;
+
+  background: #fff;
+}
+
+.stage:fullscreen {
+  background: var(--bg);
+  padding: .5rem;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.stage:fullscreen iframe {
+  flex: 1;
+  height: auto;
+}
+
+.sheethead {
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: .8rem;
+}
+
+.fieldline {
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+  min-width: 9rem;
+}
+
+.working {
+  height: 3rem;
+  border: 1px dashed var(--line);
+  margin: .3rem 0;
+}
+
+.sq {
+  margin: .7rem 0;
+}
+
+.note h3 {
+  margin-bottom: .2rem;
+}
+
+.note ul {
+  margin-top: .2rem;
+}
+
+
+/* =====================================================
+ 22. SUN / MOON THEME TOGGLE
+===================================================== */
+
+#theme {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+
+  padding: 0;
+  margin: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: inherit;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+
+  color: #fff !important;
+  background: transparent !important;
+
+  border: 2px solid rgba(255, 255, 255, .75) !important;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+      background .25s ease,
+      transform .25s ease,
+      border-color .25s ease;
+}
+
+#theme:hover {
+  background: rgba(255, 255, 255, .15) !important;
+  transform: rotate(15deg);
+}
+
+#theme:active {
+  transform: scale(.92);
+}
+
+#theme:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 4px;
+}
+
+
+/* =====================================================
+ 23. FOOTER
+===================================================== */
+
+.site-footer {
+  background: var(--card-gradient);
+  color: var(--ink);
+
+  border-top: 2px solid var(--line);
+
+  margin-top: 60px;
+  padding: 40px 20px 20px;
+
+  transition:
+      background .3s ease,
+      color .3s ease;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-brand h2 {
+  color: var(--ruby);
+  font-size: 1.4rem;
+  margin: 0 0 8px;
+}
+
+.footer-brand p {
+  color: var(--mute);
+  max-width: 480px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--ruby);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  color: var(--mute);
+  font-size: .85rem;
+  margin: 0;
+}
+
+.powered a {
+  color: var(--ruby);
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: .3px;
+}
+
+.powered a:hover {
+  color: var(--ruby-d);
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+ 24. SHOPPING QUANTITY CONTROLS
+===================================================== */
+
+.quantity-controls {
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.quantity-controls button {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: var(--ruby-gradient);
+  color: white;
+
+  font-size: 22px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.quantity-controls .qty {
+  display: inline-block;
+  flex-shrink: 0;
+
+  min-width: 25px;
+  text-align: center;
+
+  font-size: 19px;
+  font-weight: bold;
+}
+
+
+/* =====================================================
+ 25. FEEDBACK PAGE ANIMATIONS
+===================================================== */
+
+@keyframes feedbackCardIn {
+  from {
+      opacity: 0;
+      transform: translateY(35px) scale(.96);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+  }
+}
+
+.feedback-card {
+  opacity: 0;
+  animation: feedbackCardIn .7s ease forwards;
+
+  transition:
+      transform .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease;
+}
+
+.feedback-card:nth-child(1) {
+  animation-delay: .15s;
+}
+
+.feedback-card:nth-child(2) {
+  animation-delay: .3s;
+}
+
+.feedback-card:nth-child(3) {
+  animation-delay: .45s;
+}
+
+.feedback-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--ruby);
+  box-shadow: 0 18px 35px rgba(179, 18, 63, .16);
+}
+
+.feedback-card-icon {
+  transition:
+      transform .4s ease,
+      box-shadow .4s ease;
+}
+
+.feedback-card:hover .feedback-card-icon {
+  transform: scale(1.12) rotate(-8deg);
+  box-shadow: 0 8px 18px rgba(179, 18, 63, .15);
+}
+
+
+/* =====================================================
+ 26. FEEDBACK BUTTON ANIMATIONS
+===================================================== */
+
+.feedback-card-btn,
+.feedback-main-btn,
+.testimonial-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+      transform .3s ease,
+      box-shadow .3s ease,
+      background .3s ease;
+}
+
+.feedback-card-btn::before,
+.feedback-main-btn::before,
+.testimonial-btn::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 65%;
+  height: 100%;
+
+  background: linear-gradient(
+      110deg,
+      transparent,
+      rgba(255, 255, 255, .4),
+      transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+
+  z-index: -1;
+}
+
+.feedback-card-btn:hover::before,
+.feedback-main-btn:hover::before,
+.testimonial-btn:hover::before {
+  left: 150%;
+}
+
+.feedback-card-btn:hover,
+.feedback-main-btn:hover,
+.testimonial-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(179, 18, 63, .22);
+}
+
+.feedback-card-btn:active,
+.feedback-main-btn:active,
+.testimonial-btn:active {
+  transform: scale(.96);
+}
+
+
+/* Main feedback button pulse */
+
+@keyframes rubyPulse {
+  0%, 100% {
+      box-shadow: 0 0 0 0 rgba(245, 179, 36, .35);
+  }
+
+  50% {
+      box-shadow: 0 0 0 9px rgba(245, 179, 36, 0);
+  }
+}
+
+.feedback-main-btn {
+  animation: rubyPulse 2.8s infinite;
+}
+
+
+/* =====================================================
+ 27. TESTIMONIAL BANNER
+===================================================== */
+
+.testimonial-banner {
+  transition:
+      transform .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease;
+}
+
+.testimonial-banner:hover {
+  transform: translateY(-5px);
+  border-color: var(--ruby);
+  box-shadow: 0 12px 28px rgba(179, 18, 63, .10);
+}
+
+
+/* =====================================================
+ 28. FEEDBACK HERO ENTRANCE
+===================================================== */
+
+@keyframes feedbackHeroIn {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+.feedback-hero-content {
+  animation: feedbackHeroIn .9s ease both;
+}
+
+
+/* =====================================================
+ 29. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 600px) {
+  .site-footer {
+      padding: 30px 16px 20px;
+  }
+
+  .footer-links {
+      gap: 15px;
+  }
+
+  .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .lines li {
+      font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nums {
+      gap: 2px;
+  }
+
+  .nums button {
+      font-size: .85rem;
+      min-height: 36px;
+  }
+}
+
+
+/* =====================================================
+ 30. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+      scroll-behavior: auto !important;
+      animation: none !important;
+      transition: none !important;
+  }
+
+  body {
+      background-position: 50% 50%;
+  }
+
+  .lines li.now {
+      transform: none;
+  }
+
+  .feedback-card {
+      opacity: 1;
+      transform: none;
+  }
+
+  .feedback-card-btn::before,
+  .feedback-main-btn::before,
+  .testimonial-btn::before {
+      display: none;
+  }
+}
